@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Алина | Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;1,400&family=Inter:wght@200;300;400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #FFF5ED; /* Твой бледно-персиковый шелковый фон */
+            --text-main: #3D3533; 
+            --line: rgba(61, 53, 51, 0.08); /* Очень бледные линии */
+            --accent: #D9A291; /* Припыленный персик для кнопки */
+            /* Цвета для лепестков и левого цветка (сохранены) */
+            --flower-cont: rgba(217, 162, 145, 0.5); /* Полупрозрачный коралловый блик */
+        }
+        
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden; /* Чтобы лепестки и цветы не создавали прокрутку */
+            /* Текстура бумаги */
+            background-image: url('data:image/svg+xml;utf8,<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.9" opacity="0.3"/></filter><rect width="100%" height="100%" filter="url(%23n)" opacity="0.02"/></svg>');
+        }
+
+        /* --- Слои Декора (Цветы и Веточки) --- */
+        .lycoris-deco {
+            position: fixed;
+            pointer-events: none;
+            opacity: 0.9; /* Едва уловимая прозрачность всего элемента */
+            transition: transform 1s ease-out;
+            
+            /* !!! КЛЮЧЕВОЕ ИСПРАВЛЕНИЕ !!! */
+            /* mix-blend-mode: multiply убирает БЕЛЫЙ ФОН картинок */
+            /* Это позволяет лепесткам, которые находятся НА ЗАДНЕМ ПЛАНЕ, просвечивать */
+            mix-blend-mode: multiply;
+            z-index: -1; /* Оставляем на заднем плане */
+        }
+
+        /* Новый Левый Ликорис (Изображение в стиле Суми-э) */
+        .lycoris-left-img {
+            bottom: -50px;
+            left: -50px;
+            width: 450px;
+            height: auto;
+            animation: sway_left 10s infinite ease-in-out;
+        }
+
+        /* НОВАЯ ПРАВАЯ ВЕТОЧКА (Изображение) */
+        .lycoris-right-img {
+            top: -50px;
+            right: -50px;
+            width: 380px;
+            height: auto;
+            transform: rotate(0deg);
+            animation: sway_right 12s infinite ease-in-out reverse;
+        }
+
+        @keyframes sway_left {
+            0%, 100% { transform: rotate(-15deg) translateY(0) scale(1); }
+            50% { transform: rotate(-12deg) translateY(-10px) scale(1.02); }
+        }
+
+        @keyframes sway_right {
+            0%, 100% { transform: rotate(0deg) translateY(0) scale(1); }
+            50% { transform: rotate(2deg) translateY(10px) scale(1.02); }
+        }
+
+        /* --- Падающие лепестки (Petals) --- */
+        .petals-container {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            /* Самый задний план, чтобы лепестки просвечивали ЧЕРЕЗ mix-blend-mode */
+            z-index: -2; 
+        }
+
+        .petal {
+            position: absolute;
+            background-color: var(--flower-cont); /* Коралловый блик */
+            border-radius: 2px;
+            opacity: 0.8; /* Сделали лепестки чуть ярче */
+            animation: fall linear infinite;
+        }
+
+        /* Генерируем несколько лепестков разного размера и скорости */
+        .petal:nth-child(1) { width: 5px; height: 10px; left: 15%; animation-duration: 5s; animation-delay: 0s; }
+        .petal:nth-child(2) { width: 4px; height: 8px; left: 40%; animation-duration: 7s; animation-delay: 1.5s; }
+        .petal:nth-child(3) { width: 6px; height: 12px; left: 70%; animation-duration: 6s; animation-delay: 3s; }
+        .petal:nth-child(4) { width: 5px; height: 10px; left: 85%; animation-duration: 8s; animation-delay: 0.5s; }
+        .petal:nth-child(5) { width: 3px; height: 6px; left: 25%; animation-duration: 9s; animation-delay: 4s; }
+
+        @keyframes fall {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.8; }
+            90% { opacity: 0.8; }
+            100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+        }
+
+        .container {
+            width: 100%;
+            max-width: 500px;
+            padding: 40px 20px;
+            text-align: center;
+            background: rgba(255, 245, 237, 0.6); /* Легкая подложка */
+            backdrop-filter: blur(8px);
+            border-radius: 20px;
+            position: relative;
+            z-index: 2; /* Поверх всех фоновых слоев */
+        }
+
+        h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3.5rem;
+            font-weight: 300;
+            margin: 0;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+        }
+
+        .subtitle {
+            font-size: 0.65rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            margin-top: 10px;
+            margin-bottom: 60px;
+            color: #9E918B;
+        }
+
+        .links-list {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .link-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 24px 8px;
+            border-bottom: 1px solid var(--line);
+            text-decoration: none;
+            color: var(--text-main);
+            transition: all 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+        }
+
+        .link-item:first-child {
+            border-top: 1px solid var(--line);
+        }
+
+        /* Шрифт ячеек: простой, тонкий, премиальный Inter */
+        .link-name {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.8rem;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            font-weight: 300;
+            transition: all 0.4s ease;
+        }
+
+        .link-tag {
+            font-size: 0.55rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            opacity: 0.4;
+        }
+
+        .link-item:hover {
+            background-color: rgba(255, 255, 255, 0.5);
+            padding-left: 20px;
+            padding-right: 20px;
+        }
+
+        .link-item:hover .link-name {
+            letter-spacing: 0.3em;
+            color: var(--accent);
+        }
+
+        .tg-button {
+            display: inline-block;
+            margin-top: 70px;
+            padding: 18px 45px;
+            background-color: var(--accent);
+            color: white;
+            text-decoration: none;
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+        }
+
+        .tg-button:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.05);
+            box-shadow: 0 10px 20px rgba(217, 162, 145, 0.2);
+        }
+
+        .footer {
+            margin-top: 60px;
+            font-size: 0.55rem;
+            letter-spacing: 0.2em;
+            color: #BDB2AC;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+<body>
+
+    <img class="lycoris-deco lycoris-left-img" src="foto1.png" alt="Detail from Lycoris Artwork Kanade Seme-Ain">
+
+    <img class="lycoris-deco lycoris-right-img" src="foto2.png" alt="Detail from Spider Lily and Vine Artwork">
+
+    <div class="petals-container">
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+    </div>
+
+    <div class="container">
+        <h1>Alina</h1>
+        <div class="subtitle">Web and Ai development</div>
+
+        <div class="links-list">
+            <a href="https://poakke67.github.io/Rocky/" target="_blank" class="link-item">
+                <span class="link-name">Project Alina</span>
+                <span class="link-tag">Coding</span>
+            </a>
+            <a href="https://poakke67.github.io/Price-AK" target="_blank" class="link-item">
+                <span class="link-name">Price List</span>
+                <span class="link-tag">Coding</span>
+            </a>
+            <a href="https://poakke67.github.io/LandingCoffe/" target="_blank" class="link-item">
+                <span class="link-name">Landing Coffee</span>
+                <span class="link-tag">Coding</span>
+            </a>
+            <a href="https://lucy-photo.ru" target="_blank" class="link-item">
+                <span class="link-name">Lucy Photo</span>
+                <span class="link-tag">Platform Wfolio</span>
+            </a>
+        </div>
+
+        <a href="https://t.me/AlenaAlina" target="_blank" class="tg-button">Telegram Contact</a>
+
+        <div class="footer">© 2026 Istanbul</div>
+        </div>
+
+</body>
+</html>
